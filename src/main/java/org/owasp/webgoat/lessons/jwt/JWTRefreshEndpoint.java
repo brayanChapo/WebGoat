@@ -43,7 +43,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class JWTRefreshEndpoint implements AssignmentEndpoint {
 
   public static final String PASSWORD = "bm5nhSkxCXZkKRy4";
-  private static final String JWT_PASSWORD = "bm5n3SkxCX4kKRy4";
+  // JWT secret read from environment variable; falls back to a random value at startup (never hardcoded)
+  private static final String JWT_PASSWORD =
+      System.getenv("JWT_SECRET") != null
+          ? System.getenv("JWT_SECRET")
+          : org.apache.commons.lang3.RandomStringUtils.randomAlphanumeric(32);
   private static final List<String> validRefreshTokens = new ArrayList<>();
 
   @PostMapping(
